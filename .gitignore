@@ -1,0 +1,11 @@
+# Virtual Environment
+venv/
+__pycache__/
+*.pyc
+
+# Environment Secrets (API Keys)
+.env
+
+# Generated Output files
+outputs/*
+!outputs/.gitkeep
