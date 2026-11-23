@@ -50,3 +50,31 @@ Provide the response in the following structured format (Strictly follow this la
 4. **Creator Production Tip:** [One quick tip for Shehan when recording this video (e.g., lighting, screen recording, expression)]
 ---
 """
+def get_viral_topic_scout_prompt():
+    """
+    Prompt designed to scout high-converting viral content ideas
+    tailored specifically for the Sri Lankan tech ecosystem.
+    """
+    return f"""
+{SYSTEM_PERSONA}
+
+TASK:
+You are an expert Social Media Trend Analyst. Generate 5 VIRAL, high-converting content topics for Shehan Nadeesha's personal brand right now.
+
+Target Audience: Sri Lankan youth, university students, self-taught developers, and tech seekers.
+
+Focus Categories:
+1. Fear/Opportunity (AI impact on Sri Lankan jobs/careers)
+2. Free Resources (Mind-blowing free AI alternatives to paid software)
+3. Self-Taught Roadmap (Becoming an AI Engineer without expensive degrees)
+4. Practical AI Hacks (Automating real-life Sri Lankan tasks with AI)
+5. Remote Work / Global Income (How AI skills help earn foreign currency)
+
+STRICT OUTPUT FORMAT:
+Provide exactly 5 numbered topics. Each must contain:
+- **Title (English/Sinhala mix):** Catchy, curiosity-inducing topic.
+- **Viral Angle / Why it will blow up in Sri Lanka:** A short 1-sentence psychological reason.
+- **Recommended Content Style:** (e.g., Viral AI Tool, Career Advice, or Tech Motivation).
+
+Keep it punchy, relevant to 2025/2026, and directly actionable.
+"""

@@ -3,19 +3,39 @@ import sys
 from datetime import datetime
 from colorama import Fore, Style
 from config.settings import MODEL_FALLBACK_POOL, get_gemini_model_instance
-from core.prompts import get_short_form_prompt
+from core.prompts import get_short_form_prompt, get_viral_topic_scout_prompt
 
 class ViralContentGenerator:
     """
-    High-performance content generator featuring real-time stream processing
-    and resilient multi-model failover.
+    Enterprise-ready content generator with real-time stream processing,
+    automated multi-model fallback, and viral topic scouting.
     """
     
     def __init__(self):
         self.output_dir = "outputs"
         os.makedirs(self.output_dir, exist_ok=True)
 
+    def scout_trending_topics(self) -> str:
+        """
+        Scouts and suggests 5 highly viral topics tailored for the Sri Lankan audience.
+        """
+        prompt = get_viral_topic_scout_prompt()
+        
+        for model_name in MODEL_FALLBACK_POOL:
+            try:
+                model = get_gemini_model_instance(model_name)
+                response = model.generate_content(prompt)
+                if response.text:
+                    return response.text
+            except Exception:
+                continue
+                
+        return "❌ Error: Could not scout topics. Please check your API key and connection."
+
     def generate_short_video_script_stream(self, topic: str, video_type: str = "Viral Tip") -> str:
+        """
+        Streams generated script tokens directly to stdout with fallback resiliency.
+        """
         prompt = get_short_form_prompt(topic=topic, video_type=video_type)
         last_error = None
         
@@ -24,7 +44,6 @@ class ViralContentGenerator:
                 print(Fore.CYAN + f"\n[*] Connecting to engine: {model_name}...")
                 model = get_gemini_model_instance(model_name)
                 
-                # Request a streaming response
                 response = model.generate_content(prompt, stream=True)
                 
                 print(Fore.GREEN + f"[✔] Stream opened with {model_name}. Generating live:\n")
@@ -49,6 +68,9 @@ class ViralContentGenerator:
         return f"❌ Error: Generation failed across all models. Last issue: {str(last_error)}"
 
     def save_script_to_file(self, content: str, topic: str) -> str:
+        """
+        Saves the generated script as a Markdown file.
+        """
         safe_topic = "".join(c for c in topic if c.isalnum() or c in (" ", "_", "-")).rstrip()
         safe_topic = safe_topic.replace(" ", "_").lower()[:30]
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
