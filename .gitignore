@@ -3,6 +3,10 @@ venv/
 __pycache__/
 *.pyc
 
+# PyInstaller builds & distributions
+build/
+dist/
+
 # Environment Secrets (API Keys)
 .env
 

@@ -20,10 +20,13 @@ if not GEMINI_API_KEY:
     raise ValueError("GEMINI_API_KEY is not set. Please set it in your .env file.")
 
 # Active Model Pool for Fallback Architecture
+# Prioritizes high-speed, available models with fallback to large reasoning models
 ACTIVE_MODEL_POOL = [
-    "models/gemini-3.5-flash-lite",
-    "models/gemini-3.5-flash",
-    "models/gemini-flash-latest"
+    "models/gemini-flash-lite-latest",
+    "models/gemini-3.8-flash",
+    "models/gemini-flash-latest",
+    "models/gemini-pro-latest",
+    "models/gemma-4-26b-a4b-it"
 ]
 
 # Generation Settings
