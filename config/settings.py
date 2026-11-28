@@ -11,21 +11,20 @@ if not GEMINI_API_KEY:
 
 genai.configure(api_key=GEMINI_API_KEY)
 
-# Google explicitly recommended active models for new accounts
-MODEL_FALLBACK_POOL = [
-    "models/gemini-3.8-flash",
-    "models/gemini-3.5-flash-lite"
+# Active models with massive free quotas (excluding the 20/day capped 3.8)
+ACTIVE_MODEL_POOL = [
+    "models/gemini-3.5-flash-lite",
+    "models/gemini-3.5-flash",
+    "models/gemini-flash-latest"
 ]
 
-def get_gemini_model_instance(model_name: str):
-    """
-    Creates and returns a GenerativeModel instance with proper model prefix.
-    """
+def get_model_by_name(model_name: str):
+    """Returns configured generative model instance for a specific model."""
     return genai.GenerativeModel(
         model_name=model_name,
         generation_config={
             "temperature": 0.7,
             "top_p": 0.95,
-            "max_output_tokens": 1500,
+            "max_output_tokens": 4096,
         }
     )
