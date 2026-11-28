@@ -1,78 +1,98 @@
+"""
+Central AI Generation Engine with Multi-Model Fallback Pool.
+Handles YouTube blueprints, short-form scripts, trend scouting, and episodic series.
+"""
+
 import os
-import sys
+import warnings
 from datetime import datetime
-from colorama import Fore, Style
-from config.settings import ACTIVE_MODEL_POOL, get_model_by_name
+
+# Suppress library deprecation warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
+
+import google.generativeai as genai
+from config.settings import (
+    GEMINI_API_KEY,
+    ACTIVE_MODEL_POOL,
+    DEFAULT_TEMPERATURE,
+    MAX_OUTPUT_TOKENS,
+    OUTPUTS_DIR
+)
 from core.prompts import (
-    get_short_form_prompt, 
     get_viral_topic_scout_prompt,
-    get_series_planner_prompt
+    get_short_form_prompt,
+    get_series_planner_prompt,
+    get_youtube_longform_prompt
 )
 
-class ViralContentGenerator:
-    def __init__(self):
-        self.output_dir = "outputs"
-        os.makedirs(self.output_dir, exist_ok=True)
+# Configure Gemini API
+genai.configure(api_key=GEMINI_API_KEY)
 
-    def scout_trending_topics(self) -> str:
-        prompt = get_viral_topic_scout_prompt()
-        return self._execute_resilient_generation(prompt, "Scouting High-Value Sri Lankan Topics")
+def generate_with_fallback(prompt: str) -> str:
+    """
+    Executes text generation across the fallback pool to prevent downtime.
+    """
+    last_error = None
+    for model_name in ACTIVE_MODEL_POOL:
+        try:
+            model = genai.GenerativeModel(
+                model_name=model_name,
+                generation_config={
+                    "temperature": DEFAULT_TEMPERATURE,
+                    "max_output_tokens": MAX_OUTPUT_TOKENS,
+                }
+            )
+            response = model.generate_content(prompt)
+            if response and response.text:
+                return response.text
+        except Exception as e:
+            last_error = e
+            continue
 
-    def generate_short_video_script(self, topic: str, video_type: str = "Viral Tip") -> str:
-        prompt = get_short_form_prompt(topic=topic, video_type=video_type)
-        return self._execute_resilient_generation(prompt, f"Deep-Dive Blueprint: '{topic}'")
+    raise RuntimeError(f"All models in fallback pool exhausted. Last error: {last_error}")
 
-    def generate_series_plan(self, series_topic: str, episodes: int = 5) -> str:
-        prompt = get_series_planner_prompt(series_topic=series_topic, episodes=episodes)
-        return self._execute_resilient_generation(prompt, f"{episodes}-Part Content Series: '{series_topic}'")
+def save_output(filename_prefix: str, content: str) -> str:
+    """Saves generated markdown content into the outputs folder with a timestamp."""
+    os.makedirs(OUTPUTS_DIR, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filepath = os.path.join(OUTPUTS_DIR, f"{filename_prefix}_{timestamp}.md")
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(content)
+    return filepath
 
-    def _execute_resilient_generation(self, prompt: str, task_name: str) -> str:
-        """
-        Dynamically cycles through available free models.
-        If a model hits 429 (Quota exceeded), it auto-fails over to the next candidate.
-        """
-        last_error = None
-        
-        for model_name in ACTIVE_MODEL_POOL:
-            try:
-                print(Fore.CYAN + f"\n[*] Trying Engine: {model_name}...")
-                model = get_model_by_name(model_name)
-                
-                # Direct reliable generation
-                response = model.generate_content(prompt)
-                
-                if response.text:
-                    print(Fore.GREEN + f"[✔] Success with {model_name}!\n")
-                    print(Fore.WHITE + Style.BRIGHT + "=" * 65)
-                    print(response.text)
-                    print(Fore.WHITE + Style.BRIGHT + "=" * 65 + "\n")
-                    return response.text
-                    
-            except Exception as e:
-                last_error = e
-                # Check for 429 quota or any other model failure
-                print(Fore.YELLOW + f"[!] {model_name} hit limit/issue. Auto-switching to backup engine...")
-                continue
-                
-        error_msg = f"❌ All fallback models exhausted. Last error: {last_error}"
-        print(Fore.RED + error_msg)
-        return error_msg
+def scout_viral_topics() -> str:
+    """Generates 5 viral topic concepts tailored for Sri Lanka."""
+    prompt = get_viral_topic_scout_prompt()
+    content = generate_with_fallback(prompt)
+    save_output("viral_scout", content)
+    return content
 
-    def save_script_to_file(self, content: str, topic: str) -> str:
-        return self._save_file(content, topic, "script")
+# Backwards compatibility aliases
+generate_viral_topics = scout_viral_topics
 
-    def save_series_to_file(self, content: str, topic: str) -> str:
-        return self._save_file(content, topic, "series")
+def generate_short_script(topic: str, video_type: str = "Reels/TikTok/Shorts") -> str:
+    """Generates a high-retention 60-second short script."""
+    prompt = get_short_form_prompt(topic, video_type)
+    content = generate_with_fallback(prompt)
+    save_output("short_script", content)
+    return content
 
-    def _save_file(self, content: str, topic: str, prefix: str) -> str:
-        safe_topic = "".join(c for c in topic if c.isalnum() or c in (" ", "_", "-")).rstrip()
-        safe_topic = safe_topic.replace(" ", "_").lower()[:30]
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        
-        filename = f"{prefix}_{safe_topic}_{timestamp}.md"
-        file_path = os.path.join(self.output_dir, filename)
-        
-        with open(file_path, "w", encoding="utf-8") as file:
-            file.write(content)
-            
-        return file_path
+# Backwards compatibility aliases
+generate_short_form_script = generate_short_script
+
+def generate_series_plan(series_topic: str, episodes: int = 5) -> str:
+    """Generates a multi-episode retention content series."""
+    prompt = get_series_planner_prompt(series_topic, episodes)
+    content = generate_with_fallback(prompt)
+    save_output("series_plan", content)
+    return content
+
+# Backwards compatibility aliases
+generate_content_series = generate_series_plan
+
+def generate_youtube_longform(topic: str) -> str:
+    """Generates a complete 10-12 minute YouTube video blueprint and thumbnail strategy."""
+    prompt = get_youtube_longform_prompt(topic)
+    content = generate_with_fallback(prompt)
+    save_output("youtube_longform", content)
+    return content

@@ -1,30 +1,36 @@
+"""
+Configuration module for Shehan Nadeesha's Social Agent Studio.
+Loads environment variables and sets up multi-model fallback pool.
+"""
+
 import os
-import google.generativeai as genai
+import warnings
 from dotenv import load_dotenv
+
+# Suppress deprecation warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 load_dotenv()
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+# API Keys
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+GOOGLE_API_KEY = GEMINI_API_KEY
 
 if not GEMINI_API_KEY:
-    raise ValueError("⚠️ GEMINI_API_KEY not found! Please check your .env file.")
+    raise ValueError("GEMINI_API_KEY is not set. Please set it in your .env file.")
 
-genai.configure(api_key=GEMINI_API_KEY)
-
-# Active models with massive free quotas (excluding the 20/day capped 3.8)
+# Active Model Pool for Fallback Architecture
 ACTIVE_MODEL_POOL = [
     "models/gemini-3.5-flash-lite",
     "models/gemini-3.5-flash",
     "models/gemini-flash-latest"
 ]
 
-def get_model_by_name(model_name: str):
-    """Returns configured generative model instance for a specific model."""
-    return genai.GenerativeModel(
-        model_name=model_name,
-        generation_config={
-            "temperature": 0.7,
-            "top_p": 0.95,
-            "max_output_tokens": 4096,
-        }
-    )
+# Generation Settings
+DEFAULT_TEMPERATURE = 0.7
+MAX_OUTPUT_TOKENS = 4096
+
+# Storage Paths
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUTS_DIR = os.path.join(BASE_DIR, "outputs")
+os.makedirs(OUTPUTS_DIR, exist_ok=True)
