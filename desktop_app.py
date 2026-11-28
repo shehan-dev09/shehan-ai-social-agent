@@ -1,7 +1,8 @@
 """
 Shehan Nadeesha | AI & Tech — Executive Studio Pro
 Desktop Studio Interface powered by pywebview with Document Reader Experience.
-Features Notion-style rich markdown typography, B-roll cues, dual tabs, and zero emojis.
+Features bulletproof Windows native Sinhala typography (Nirmala UI & Iskoola Pota),
+segmented copy utilities, and preserved social media emojis in content.
 """
 
 import os
@@ -106,11 +107,10 @@ HTML_CONTENT = """<!DOCTYPE html>
 <title>Shehan Nadeesha | Studio Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- Marked.js for high-fidelity markdown rendering -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Marked.js for markdown rendering -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
 <style>
-    /* Dark Theme */
     :root[data-theme="dark"] {
         --bg-base: #0B0D11;
         --bg-surface: #12151C;
@@ -126,13 +126,12 @@ HTML_CONTENT = """<!DOCTYPE html>
         --accent-emerald: #10B981;
         --accent-cyan: #06B6D4;
         --accent-amber: #F59E0B;
-        --doc-bg: #141822;
+        --doc-bg: #131722;
         --doc-heading: #FFFFFF;
-        --doc-code-bg: #0E1117;
+        --doc-code-bg: #0C0F17;
         --toast-bg: #1E293B;
     }
 
-    /* Light Theme */
     :root[data-theme="light"] {
         --bg-base: #F8FAFC;
         --bg-surface: #FFFFFF;
@@ -162,7 +161,8 @@ HTML_CONTENT = """<!DOCTYPE html>
     }
 
     body {
-        font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, sans-serif;
+        /* Windows Native Sinhala Rendering Stack: Nirmala UI and Iskoola Pota handle complex ligatures perfectly */
+        font-family: 'Plus Jakarta Sans', 'Nirmala UI', 'Iskoola Pota', 'Segoe UI', sans-serif;
         background: var(--bg-base);
         color: var(--text-primary);
         height: 100vh;
@@ -170,9 +170,10 @@ HTML_CONTENT = """<!DOCTYPE html>
         display: flex;
         flex-direction: column;
         transition: background-color 0.2s ease, color 0.2s ease;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Executive Telemetry Bar */
     .topbar {
         height: 52px;
         background: var(--bg-surface);
@@ -245,7 +246,6 @@ HTML_CONTENT = """<!DOCTYPE html>
         background: var(--accent-emerald);
     }
 
-    /* Segmented Theme Switcher */
     .theme-segmented {
         display: flex;
         background: var(--bg-base);
@@ -290,7 +290,6 @@ HTML_CONTENT = """<!DOCTYPE html>
         stroke-linejoin: round;
     }
 
-    /* App Shell */
     .app-shell {
         display: flex;
         flex: 1;
@@ -564,7 +563,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         font-size: 14.5px;
         font-weight: 700;
         color: var(--text-primary);
-        line-height: 1.4;
+        line-height: 1.45;
         margin-top: 4px;
         user-select: text;
     }
@@ -572,7 +571,7 @@ HTML_CONTENT = """<!DOCTYPE html>
     .topic-why {
         font-size: 12.5px;
         color: var(--text-secondary);
-        line-height: 1.5;
+        line-height: 1.55;
         margin-bottom: 12px;
         user-select: text;
     }
@@ -582,7 +581,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         border-left: 2px solid var(--accent-cyan);
         padding: 8px 12px;
         border-radius: 0 4px 4px 0;
-        font-size: 12px;
+        font-size: 12.5px;
         color: var(--text-primary);
         margin-bottom: 12px;
         user-select: text;
@@ -621,7 +620,6 @@ HTML_CONTENT = """<!DOCTYPE html>
         border-color: rgba(59, 130, 246, 0.3);
     }
 
-    /* Executive Document Preview Deck */
     .doc-deck {
         background: var(--doc-bg);
         border: 1px solid var(--border-subtle);
@@ -658,6 +656,12 @@ HTML_CONTENT = """<!DOCTYPE html>
         border: 1px solid rgba(16, 185, 129, 0.25);
     }
 
+    .doc-actions-cluster {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
     .doc-view-toggle {
         display: flex;
         background: var(--bg-base);
@@ -671,10 +675,10 @@ HTML_CONTENT = """<!DOCTYPE html>
         background: transparent;
         border: none;
         color: var(--text-muted);
-        padding: 4px 10px;
+        padding: 4px 8px;
         border-radius: 4px;
         cursor: pointer;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 600;
         transition: all 0.15s ease;
     }
@@ -691,15 +695,15 @@ HTML_CONTENT = """<!DOCTYPE html>
         padding: 30px 36px;
     }
 
-    /* Notion-Grade Typography Styling */
     .rich-document {
         max-width: 860px;
         margin: 0 auto;
-        font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Nirmala UI', 'Iskoola Pota', 'Segoe UI', sans-serif;
         font-size: 14.5px;
-        line-height: 1.8;
+        line-height: 1.85;
         color: var(--text-primary);
         user-select: text;
+        text-rendering: optimizeLegibility;
     }
 
     .rich-document h1 {
@@ -713,17 +717,14 @@ HTML_CONTENT = """<!DOCTYPE html>
     }
 
     .rich-document h2 {
-        font-size: 17px;
+        font-size: 16.5px;
         font-weight: 700;
         color: var(--doc-heading);
         margin: 28px 0 12px 0;
-        display: flex;
-        align-items: center;
-        gap: 8px;
     }
 
     .rich-document h3 {
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
@@ -774,7 +775,6 @@ HTML_CONTENT = """<!DOCTYPE html>
         line-height: 1.5;
     }
 
-    /* Visual & B-Roll Script Cue Badges */
     .script-cue-pill {
         display: inline-block;
         background: rgba(6, 182, 212, 0.1);
@@ -802,7 +802,6 @@ HTML_CONTENT = """<!DOCTYPE html>
         margin-right: 6px;
     }
 
-    /* Raw Markdown View */
     .raw-document {
         display: none;
         font-family: 'JetBrains Mono', monospace;
@@ -834,7 +833,6 @@ HTML_CONTENT = """<!DOCTYPE html>
 </head>
 <body>
 
-    <!-- Executive Topbar -->
     <header class="topbar">
         <div class="brand-cluster">
             <div class="brand-avatar">SN</div>
@@ -861,14 +859,13 @@ HTML_CONTENT = """<!DOCTYPE html>
                 <span>Active Pool: 3 Models</span>
             </div>
             <div class="telemetry-chip">
-                <span>Free Tier-0</span>
+                <span>Free Tier</span>
             </div>
         </div>
     </header>
 
     <div class="app-shell">
         
-        <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div>
                 <div class="nav-group-label">Intelligence</div>
@@ -904,7 +901,6 @@ HTML_CONTENT = """<!DOCTYPE html>
             </div>
         </aside>
 
-        <!-- Content Area -->
         <main class="content-area">
             
             <!-- VIEW 1: VIRAL SCOUT -->
@@ -980,19 +976,21 @@ HTML_CONTENT = """<!DOCTYPE html>
                     </div>
                 </div>
 
-                <!-- Document Deck for Shorts -->
+                <!-- Document Deck for Shorts with Segmented Copy -->
                 <div id="shortDocDeck" class="doc-deck" style="display: none;">
                     <div class="doc-topbar">
                         <div class="doc-meta">
-                            <span class="doc-status-badge">Blueprint Ready</span>
-                            <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">60s Video Script</span>
+                            <span class="doc-status-badge">Script Ready</span>
+                            <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">60s Short Form</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="doc-actions-cluster">
+                            <button class="action-pill" onclick="copySegment('short', 'caption')">Copy Caption</button>
+                            <button class="action-pill" onclick="copySegment('short', 'hashtags')">Copy Hashtags</button>
+                            <button class="action-pill primary" onclick="copySegment('short', 'full')">Copy Full</button>
                             <div class="doc-view-toggle">
-                                <button class="doc-toggle-btn active" id="btnShortRich" onclick="toggleDocView('short', 'rich')">Reader View</button>
-                                <button class="doc-toggle-btn" id="btnShortRaw" onclick="toggleDocView('short', 'raw')">Raw Markdown</button>
+                                <button class="doc-toggle-btn active" id="btnShortRich" onclick="toggleDocView('short', 'rich')">Reader</button>
+                                <button class="doc-toggle-btn" id="btnShortRaw" onclick="toggleDocView('short', 'raw')">Raw</button>
                             </div>
-                            <button class="action-pill primary" onclick="copyDocument('short')">Copy Content</button>
                         </div>
                     </div>
                     <div class="doc-scroll-viewport">
@@ -1025,15 +1023,15 @@ HTML_CONTENT = """<!DOCTYPE html>
                 <div id="youtubeDocDeck" class="doc-deck" style="display: none;">
                     <div class="doc-topbar">
                         <div class="doc-meta">
-                            <span class="doc-status-badge">Masterclass Ready</span>
-                            <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">10-12m Production Plan</span>
+                            <span class="doc-status-badge">Masterclass</span>
+                            <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Production Plan</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="doc-actions-cluster">
+                            <button class="action-pill primary" onclick="copySegment('youtube', 'full')">Copy Full Blueprint</button>
                             <div class="doc-view-toggle">
-                                <button class="doc-toggle-btn active" id="btnYoutubeRich" onclick="toggleDocView('youtube', 'rich')">Reader View</button>
-                                <button class="doc-toggle-btn" id="btnYoutubeRaw" onclick="toggleDocView('youtube', 'raw')">Raw Markdown</button>
+                                <button class="doc-toggle-btn active" id="btnYoutubeRich" onclick="toggleDocView('youtube', 'rich')">Reader</button>
+                                <button class="doc-toggle-btn" id="btnYoutubeRaw" onclick="toggleDocView('youtube', 'raw')">Raw</button>
                             </div>
-                            <button class="action-pill primary" onclick="copyDocument('youtube')">Copy Content</button>
                         </div>
                     </div>
                     <div class="doc-scroll-viewport">
@@ -1077,12 +1075,12 @@ HTML_CONTENT = """<!DOCTYPE html>
                             <span class="doc-status-badge">Episodic Series</span>
                             <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Content Roadmap</span>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="doc-actions-cluster">
+                            <button class="action-pill primary" onclick="copySegment('series', 'full')">Copy Full Roadmap</button>
                             <div class="doc-view-toggle">
-                                <button class="doc-toggle-btn active" id="btnSeriesRich" onclick="toggleDocView('series', 'rich')">Reader View</button>
-                                <button class="doc-toggle-btn" id="btnSeriesRaw" onclick="toggleDocView('series', 'raw')">Raw Markdown</button>
+                                <button class="doc-toggle-btn active" id="btnSeriesRich" onclick="toggleDocView('series', 'rich')">Reader</button>
+                                <button class="doc-toggle-btn" id="btnSeriesRaw" onclick="toggleDocView('series', 'raw')">Raw</button>
                             </div>
-                            <button class="action-pill primary" onclick="copyDocument('series')">Copy Content</button>
                         </div>
                     </div>
                     <div class="doc-scroll-viewport">
@@ -1100,7 +1098,6 @@ HTML_CONTENT = """<!DOCTYPE html>
     </div>
 
 <script>
-    // State storage for raw markdown texts
     const docStore = {
         short: '',
         youtube: '',
@@ -1160,11 +1157,8 @@ HTML_CONTENT = """<!DOCTYPE html>
 
     function renderDocument(section, rawMarkdown) {
         docStore[section] = rawMarkdown;
-
-        // Populate raw text
         document.getElementById(`${section}RawView`).innerText = rawMarkdown;
 
-        // Convert Markdown to HTML
         let parsedHtml = '';
         if (typeof marked !== 'undefined') {
             parsedHtml = marked.parse(rawMarkdown);
@@ -1172,7 +1166,7 @@ HTML_CONTENT = """<!DOCTYPE html>
             parsedHtml = `<pre>${rawMarkdown}</pre>`;
         }
 
-        // Post-process HTML to highlight cues and timestamps beautifully
+        // Highlight cues and timestamps cleanly
         parsedHtml = parsedHtml.replace(/\\[(\\d+:\\d+\\s*-\\s*\\d+:\\d+)\\]/g, '<span class="script-timestamp-pill">[$1]</span>');
         parsedHtml = parsedHtml.replace(/\\[(Visual|B-Roll|Screen Action|Graphic|Cue):?\\s*([^\\]]+)\\]/gi, '<span class="script-cue-pill">[$1: $2]</span>');
 
@@ -1181,11 +1175,39 @@ HTML_CONTENT = """<!DOCTYPE html>
         toggleDocView(section, 'rich');
     }
 
-    function copyDocument(section) {
-        const text = docStore[section];
-        if (text) {
-            navigator.clipboard.writeText(text);
-            showToast('Document copied to clipboard');
+    function copySegment(section, type) {
+        const fullText = docStore[section];
+        if (!fullText) return;
+
+        if (type === 'full') {
+            navigator.clipboard.writeText(fullText);
+            showToast('Full blueprint copied to clipboard');
+            return;
+        }
+
+        if (type === 'caption') {
+            const match = fullText.match(/(?:Instagram & TikTok Caption|Caption)[:\s]*([\s\S]*?)(?=(?:12 Targeted Hashtags|Hashtags|###|$))/i);
+            if (match && match[1].trim()) {
+                navigator.clipboard.writeText(match[1].trim());
+                showToast('Caption copied with emojis');
+            } else {
+                navigator.clipboard.writeText(fullText);
+                showToast('Copied text');
+            }
+        }
+
+        if (type === 'hashtags') {
+            const match = fullText.match(/(?:12 Targeted Hashtags|Hashtags)[:\s]*([\s\S]*?)(?=(?:###|$))/i);
+            if (match && match[1].trim()) {
+                navigator.clipboard.writeText(match[1].trim());
+                showToast('Hashtags copied to clipboard');
+            } else {
+                const tags = fullText.match(/#[A-Za-z0-9_]+/g);
+                if (tags) {
+                    navigator.clipboard.writeText(tags.join(' '));
+                    showToast('Hashtags copied to clipboard');
+                }
+            }
         }
     }
 

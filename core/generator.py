@@ -1,9 +1,12 @@
 """
 Central AI Generation Engine with Multi-Model Fallback Pool.
-Handles YouTube blueprints, short-form scripts, trend scouting, and episodic series.
+Features automated Unicode NFC normalization and broken glyph sanitizer.
+Preserves social media emojis in generated scripts and captions.
 """
 
 import os
+import re
+import unicodedata
 import warnings
 from datetime import datetime
 
@@ -28,6 +31,28 @@ from core.prompts import (
 # Configure Gemini API
 genai.configure(api_key=GEMINI_API_KEY)
 
+def sanitize_sinhala_unicode(text: str) -> str:
+    """
+    Normalizes Sinhala Unicode to NFC to prevent broken conjuncts,
+    removes random token artifacts like '||', and preserves all social emojis.
+    """
+    if not text:
+        return ""
+    
+    # 1. Unicode NFC normalization (composes base characters + vowel signs properly)
+    normalized = unicodedata.normalize("NFC", text)
+    
+    # 2. Fix broken token glitch: remove stray double bars '||' inside Sinhala sentences
+    cleaned = normalized.replace("||", "")
+    
+    # 3. Clean replacement characters and invisible broken surrogates
+    cleaned = cleaned.replace("\ufffd", "")
+    
+    # 4. Clean consecutive trailing whitespace while keeping line breaks intact
+    cleaned = re.sub(r"[ \t]+", " ", cleaned)
+    
+    return cleaned.strip()
+
 def generate_with_fallback(prompt: str) -> str:
     """
     Executes text generation across the fallback pool to prevent downtime.
@@ -44,7 +69,7 @@ def generate_with_fallback(prompt: str) -> str:
             )
             response = model.generate_content(prompt)
             if response and response.text:
-                return response.text
+                return sanitize_sinhala_unicode(response.text)
         except Exception as e:
             last_error = e
             continue
@@ -67,7 +92,6 @@ def scout_viral_topics() -> str:
     save_output("viral_scout", content)
     return content
 
-# Backwards compatibility aliases
 generate_viral_topics = scout_viral_topics
 
 def generate_short_script(topic: str, video_type: str = "Reels/TikTok/Shorts") -> str:
@@ -77,7 +101,6 @@ def generate_short_script(topic: str, video_type: str = "Reels/TikTok/Shorts") -
     save_output("short_script", content)
     return content
 
-# Backwards compatibility aliases
 generate_short_form_script = generate_short_script
 
 def generate_series_plan(series_topic: str, episodes: int = 5) -> str:
@@ -87,7 +110,6 @@ def generate_series_plan(series_topic: str, episodes: int = 5) -> str:
     save_output("series_plan", content)
     return content
 
-# Backwards compatibility aliases
 generate_content_series = generate_series_plan
 
 def generate_youtube_longform(topic: str) -> str:
