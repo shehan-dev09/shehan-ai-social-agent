@@ -1,8 +1,9 @@
 """
-Shehan Nadeesha | AI & Tech — Executive Studio Pro (iOS Edition)
-Desktop Studio Interface powered by pywebview with iOS-inspired Frosted Glassmorphism,
-fluid animations, native Sinhala typography (Nirmala UI & Iskoola Pota),
-segmented copy utilities, and outputs history management.
+Shehan Nadeesha | AI & Tech — Executive Studio Pro
+High-performance Desktop Studio Interface powered by pywebview.
+Features modern glassmorphism, spring physics animations, vector SVG iconography,
+native Sinhala typography (Nirmala UI & Iskoola Pota), segmented copy utilities,
+and complete local outputs vault management.
 """
 
 import os
@@ -39,7 +40,6 @@ class StudioAPI:
             pattern = r"---TOPIC_START---(.*?)---TOPIC_END---"
             matches = re.findall(pattern, raw_text, re.DOTALL)
             
-            # Robust topic extractor supporting markdown asterisks
             for m in matches:
                 title_match = re.search(r"(?:\*\*TITLE:\*\*|TITLE:)\s*(.*)", m, re.IGNORECASE)
                 category_match = re.search(r"(?:\*\*CATEGORY:\*\*|CATEGORY:)\s*(.*)", m, re.IGNORECASE)
@@ -121,10 +121,11 @@ class StudioAPI:
             return {"success": False, "error": str(e)}
 
     def delete_vault_item(self, filename):
-        """Deletes a file from the vault."""
+        """Deletes a file from the vault and returns refreshed list."""
         try:
             deleted = delete_vault_file(filename)
-            return {"success": deleted}
+            files = list_vault_files()
+            return {"success": deleted, "files": files}
         except Exception as e:
             return {"success": False, "error": str(e)}
 
@@ -153,7 +154,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shehan Nadeesha | Studio Pro (iOS Edition)</title>
+<title>Shehan Nadeesha | Studio Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -162,75 +163,75 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
 <style>
     /* ==========================================================================
-       iOS DESIGN SYSTEM VARIABLES (Frosted Glass, Apple Squircles & Vibrant Glow)
+       EXECUTIVE DESIGN SYSTEM (Glassmorphism, Precision Radii & Accent Glow)
        ========================================================================== */
     :root[data-theme="dark"] {
-        --bg-base: #000000;
-        --bg-glass: rgba(18, 20, 26, 0.68);
-        --bg-surface: rgba(26, 30, 40, 0.75);
-        --bg-card: rgba(32, 38, 52, 0.65);
-        --bg-card-hover: rgba(45, 52, 70, 0.78);
-        --bg-input: rgba(14, 17, 24, 0.75);
+        --bg-base: #06080B;
+        --bg-glass: rgba(14, 17, 24, 0.72);
+        --bg-surface: rgba(20, 24, 34, 0.78);
+        --bg-card: rgba(26, 32, 46, 0.65);
+        --bg-card-hover: rgba(36, 44, 62, 0.82);
+        --bg-input: rgba(10, 13, 18, 0.82);
         
         --border-subtle: rgba(255, 255, 255, 0.08);
         --border-hover: rgba(255, 255, 255, 0.16);
-        --border-glass: rgba(255, 255, 255, 0.12);
+        --border-glass: rgba(255, 255, 255, 0.11);
         --border-focus: #0A84FF;
         
         --text-primary: #FFFFFF;
-        --text-secondary: #98989F;
-        --text-muted: #636366;
+        --text-secondary: #94A3B8;
+        --text-muted: #64748B;
         
-        --apple-blue: #0A84FF;
-        --apple-blue-glow: rgba(10, 132, 255, 0.28);
-        --apple-green: #30D158;
-        --apple-cyan: #64D2FF;
-        --apple-amber: #FF9F0A;
-        --apple-purple: #BF5AF2;
-        --apple-pink: #FF375F;
+        --accent-blue: #0A84FF;
+        --accent-blue-glow: rgba(10, 132, 255, 0.28);
+        --accent-green: #30D158;
+        --accent-cyan: #64D2FF;
+        --accent-amber: #FF9F0A;
+        --accent-purple: #BF5AF2;
+        --accent-red: #FF453A;
         
-        --doc-bg: rgba(18, 21, 28, 0.85);
+        --doc-bg: rgba(15, 18, 26, 0.88);
         --doc-heading: #FFFFFF;
-        --doc-code-bg: rgba(10, 12, 17, 0.95);
+        --doc-code-bg: rgba(8, 10, 15, 0.95);
         --doc-quote-bg: rgba(10, 132, 255, 0.08);
         
-        --island-bg: rgba(24, 28, 38, 0.88);
+        --island-bg: rgba(20, 24, 34, 0.92);
         --shimmer-1: rgba(255, 255, 255, 0.04);
         --shimmer-2: rgba(255, 255, 255, 0.09);
         --shadow-elevation: 0 12px 36px rgba(0, 0, 0, 0.45);
     }
 
     :root[data-theme="light"] {
-        --bg-base: #F2F2F7;
-        --bg-glass: rgba(255, 255, 255, 0.75);
-        --bg-surface: rgba(255, 255, 255, 0.85);
-        --bg-card: rgba(255, 255, 255, 0.92);
+        --bg-base: #F8FAFC;
+        --bg-glass: rgba(255, 255, 255, 0.78);
+        --bg-surface: rgba(255, 255, 255, 0.88);
+        --bg-card: rgba(255, 255, 255, 0.94);
         --bg-card-hover: #FFFFFF;
-        --bg-input: rgba(240, 242, 246, 0.85);
+        --bg-input: rgba(241, 245, 249, 0.9);
         
         --border-subtle: rgba(0, 0, 0, 0.06);
         --border-hover: rgba(0, 0, 0, 0.12);
         --border-glass: rgba(0, 0, 0, 0.08);
         --border-focus: #007AFF;
         
-        --text-primary: #000000;
-        --text-secondary: #6C6C70;
-        --text-muted: #8E8E93;
+        --text-primary: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #94A3B8;
         
-        --apple-blue: #007AFF;
-        --apple-blue-glow: rgba(0, 122, 255, 0.2);
-        --apple-green: #34C759;
-        --apple-cyan: #5AC8FA;
-        --apple-amber: #FF9500;
-        --apple-purple: #AF52DE;
-        --apple-pink: #FF2D55;
+        --accent-blue: #007AFF;
+        --accent-blue-glow: rgba(0, 122, 255, 0.2);
+        --accent-green: #34C759;
+        --accent-cyan: #5AC8FA;
+        --accent-amber: #FF9500;
+        --accent-purple: #AF52DE;
+        --accent-red: #FF3B30;
         
         --doc-bg: #FFFFFF;
-        --doc-heading: #000000;
-        --doc-code-bg: #F5F5F7;
+        --doc-heading: #0F172A;
+        --doc-code-bg: #F1F5F9;
         --doc-quote-bg: rgba(0, 122, 255, 0.06);
         
-        --island-bg: rgba(255, 255, 255, 0.92);
+        --island-bg: rgba(255, 255, 255, 0.95);
         --shimmer-1: rgba(0, 0, 0, 0.04);
         --shimmer-2: rgba(0, 0, 0, 0.08);
         --shadow-elevation: 0 10px 30px rgba(0, 0, 0, 0.08);
@@ -248,7 +249,6 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     }
 
     body {
-        /* Windows Sinhala Rendering Stack: Nirmala UI & Iskoola Pota handle complex ligatures */
         font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Plus Jakarta Sans', 'Nirmala UI', 'Iskoola Pota', sans-serif;
         background-color: var(--bg-base);
         color: var(--text-primary);
@@ -262,32 +262,58 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         position: relative;
     }
 
-    /* Ambient Apple Aura Background Blobs */
+    /* Ambient Depth Glow Blobs */
     body::before, body::after {
         content: '';
         position: fixed;
-        width: 480px;
-        height: 480px;
+        width: 500px;
+        height: 500px;
         border-radius: 50%;
-        filter: blur(120px);
+        filter: blur(130px);
         pointer-events: none;
         z-index: 0;
-        opacity: 0.35;
+        opacity: 0.3;
         transition: opacity 0.4s ease;
     }
     body::before {
-        top: -100px;
-        right: -80px;
-        background: radial-gradient(circle, var(--apple-blue) 0%, transparent 70%);
+        top: -120px;
+        right: -90px;
+        background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
     }
     body::after {
-        bottom: -120px;
-        left: -100px;
-        background: radial-gradient(circle, var(--apple-purple) 0%, transparent 70%);
+        bottom: -140px;
+        left: -110px;
+        background: radial-gradient(circle, var(--accent-purple) 0%, transparent 70%);
     }
 
     /* ==========================================================================
-       TOPBAR & DYNAMIC ISLAND
+       SVG ICON STYLING
+       ========================================================================== */
+    .icon-svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        stroke-width: 2.1;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .icon-svg-sm {
+        width: 13px;
+        height: 13px;
+    }
+
+    .icon-svg-lg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* ==========================================================================
+       TOPBAR & TELEMETRY
        ========================================================================== */
     .topbar {
         height: 56px;
@@ -313,8 +339,8 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     .brand-avatar {
         width: 32px;
         height: 32px;
-        border-radius: 9px;
-        background: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-purple) 100%);
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -322,11 +348,11 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         font-size: 13px;
         color: white;
         letter-spacing: -0.2px;
-        box-shadow: 0 4px 12px var(--apple-blue-glow);
+        box-shadow: 0 4px 14px var(--accent-blue-glow);
         transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .brand-avatar:hover {
-        transform: scale(1.06);
+        transform: scale(1.05);
     }
 
     .brand-info h1 {
@@ -351,7 +377,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     .telemetry-chip {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
         background: var(--bg-card);
         backdrop-filter: blur(16px);
         border: 1px solid var(--border-subtle);
@@ -360,14 +386,13 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         font-size: 11.5px;
         color: var(--text-secondary);
         font-weight: 600;
-        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .status-dot {
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: var(--apple-green);
+        background: var(--accent-green);
         box-shadow: 0 0 8px rgba(48, 209, 88, 0.6);
         animation: pulseDot 2.2s infinite ease-in-out;
     }
@@ -376,8 +401,8 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         50% { transform: scale(1.25); opacity: 0.7; }
     }
 
-    /* iOS Segmented Theme Switcher */
-    .ios-segmented {
+    /* Segmented Theme Switcher */
+    .segmented-control {
         display: flex;
         background: var(--bg-card);
         border: 1px solid var(--border-subtle);
@@ -386,37 +411,27 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         gap: 2px;
     }
 
-    .ios-seg-btn {
+    .seg-btn {
         background: transparent;
         border: none;
         color: var(--text-secondary);
-        padding: 5px 11px;
+        padding: 5px 12px;
         border-radius: 9999px;
         cursor: pointer;
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
         font-size: 11.5px;
         font-weight: 600;
         transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .ios-seg-btn:hover {
+    .seg-btn:hover {
         color: var(--text-primary);
     }
-    .ios-seg-btn.active {
-        background: var(--apple-blue);
+    .seg-btn.active {
+        background: var(--accent-blue);
         color: #FFFFFF;
-        box-shadow: 0 2px 8px var(--apple-blue-glow);
-    }
-
-    .icon-svg {
-        width: 14px;
-        height: 14px;
-        stroke: currentColor;
-        stroke-width: 2.2;
-        fill: none;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+        box-shadow: 0 2px 8px var(--accent-blue-glow);
     }
 
     /* ==========================================================================
@@ -482,9 +497,9 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         transform: scale(0.97);
     }
     .nav-item.active {
-        background: var(--apple-blue);
+        background: var(--accent-blue);
         color: #FFFFFF;
-        box-shadow: 0 4px 16px var(--apple-blue-glow);
+        box-shadow: 0 4px 16px var(--accent-blue-glow);
     }
     .nav-item.active .icon-svg {
         stroke: #FFFFFF;
@@ -529,31 +544,32 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         position: relative;
     }
 
-    /* Smooth iOS Scrollbars */
     .content-area::-webkit-scrollbar,
-    .doc-scroll-viewport::-webkit-scrollbar {
+    .doc-scroll-viewport::-webkit-scrollbar,
+    .vault-list-container::-webkit-scrollbar {
         width: 6px;
     }
     .content-area::-webkit-scrollbar-thumb,
-    .doc-scroll-viewport::-webkit-scrollbar-thumb {
-        background: rgba(142, 142, 147, 0.3);
+    .doc-scroll-viewport::-webkit-scrollbar-thumb,
+    .vault-list-container::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.3);
         border-radius: 9999px;
     }
 
     .view-panel {
         display: none;
-        max-width: 1060px;
+        max-width: 1080px;
         margin: 0 auto;
-        animation: iosPanelFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: panelFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .view-panel.active {
         display: block;
     }
 
-    @keyframes iosPanelFade {
+    @keyframes panelFadeIn {
         from {
             opacity: 0;
-            transform: translateY(12px) scale(0.995);
+            transform: translateY(10px) scale(0.995);
         }
         to {
             opacity: 1;
@@ -577,7 +593,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         line-height: 1.5;
     }
 
-    /* iOS Glass Cards & Metrics */
+    /* Metric Grid */
     .metric-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -590,7 +606,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border: 1px solid var(--border-glass);
-        border-radius: 18px;
+        border-radius: 16px;
         padding: 16px 20px;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
         transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
@@ -615,18 +631,18 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     }
     .metric-card .sub {
         font-size: 11.5px;
-        color: var(--apple-blue);
+        color: var(--accent-blue);
         margin-top: 5px;
         font-weight: 600;
     }
 
-    /* iOS Interactive Action Cards */
+    /* Action Cards & Form Inputs */
     .action-card {
         background: var(--bg-surface);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
         border: 1px solid var(--border-glass);
-        border-radius: 20px;
+        border-radius: 18px;
         padding: 22px;
         margin-bottom: 24px;
         box-shadow: var(--shadow-elevation);
@@ -667,14 +683,13 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         -webkit-user-select: text;
     }
     .text-input:focus, .select-input:focus {
-        border-color: var(--apple-blue);
-        box-shadow: 0 0 0 3px var(--apple-blue-glow);
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 3px var(--accent-blue-glow);
         background: var(--bg-card);
     }
 
-    /* iOS Bouncy Primary Buttons */
     .primary-btn {
-        background: linear-gradient(135deg, var(--apple-blue) 0%, #0056b3 100%);
+        background: linear-gradient(135deg, var(--accent-blue) 0%, #0056b3 100%);
         border: 1px solid rgba(255, 255, 255, 0.15);
         color: white;
         font-weight: 700;
@@ -690,12 +705,12 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         height: 44px;
         margin-top: auto;
         white-space: nowrap;
-        box-shadow: 0 4px 14px var(--apple-blue-glow);
+        box-shadow: 0 4px 14px var(--accent-blue-glow);
     }
     .primary-btn:hover {
         filter: brightness(1.1);
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px var(--apple-blue-glow);
+        box-shadow: 0 6px 18px var(--accent-blue-glow);
     }
     .primary-btn:active {
         transform: scale(0.965);
@@ -719,7 +734,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         background: var(--bg-surface);
         backdrop-filter: blur(20px);
         border: 1px solid var(--border-glass);
-        border-radius: 18px;
+        border-radius: 16px;
         padding: 20px;
         transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         box-shadow: 0 4px 16px rgba(0,0,0,0.06);
@@ -745,9 +760,9 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         letter-spacing: 0.9px;
         padding: 4px 10px;
         border-radius: 9999px;
-        background: var(--apple-blue-glow);
-        color: var(--apple-blue);
-        border: 1px solid var(--apple-blue-glow);
+        background: var(--accent-blue-glow);
+        color: var(--accent-blue);
+        border: 1px solid var(--accent-blue-glow);
     }
 
     .topic-title {
@@ -771,7 +786,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
     .topic-hook-box {
         background: var(--bg-input);
-        border-left: 3px solid var(--apple-cyan);
+        border-left: 3px solid var(--accent-cyan);
         padding: 10px 14px;
         border-radius: 0 10px 10px 0;
         font-size: 13px;
@@ -800,7 +815,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
     }
     .action-pill:hover {
         background: var(--bg-card-hover);
@@ -811,25 +826,32 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         transform: scale(0.96);
     }
     .action-pill.primary {
-        background: var(--apple-blue);
+        background: var(--accent-blue);
         color: white;
         border-color: transparent;
-        box-shadow: 0 2px 8px var(--apple-blue-glow);
+        box-shadow: 0 2px 8px var(--accent-blue-glow);
+    }
+    .action-pill.danger {
+        color: var(--accent-red);
+    }
+    .action-pill.danger:hover {
+        background: rgba(255, 69, 58, 0.15);
+        border-color: var(--accent-red);
     }
 
     /* ==========================================================================
-       ENHANCED DOCUMENT DECK (READER, QUICK COPY, RAW)
+       ENHANCED DOCUMENT DECK
        ========================================================================== */
     .doc-deck {
         background: var(--doc-bg);
         backdrop-filter: blur(28px);
         -webkit-backdrop-filter: blur(28px);
         border: 1px solid var(--border-glass);
-        border-radius: 20px;
+        border-radius: 18px;
         overflow: hidden;
         margin-top: 26px;
         box-shadow: var(--shadow-elevation);
-        animation: iosPanelFade 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        animation: panelFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .doc-topbar {
@@ -857,7 +879,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         padding: 4px 10px;
         border-radius: 9999px;
         background: rgba(48, 209, 88, 0.12);
-        color: var(--apple-green);
+        color: var(--accent-green);
         border: 1px solid rgba(48, 209, 88, 0.25);
     }
 
@@ -889,9 +911,9 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .doc-toggle-btn.active {
-        background: var(--apple-blue);
+        background: var(--accent-blue);
         color: white;
-        box-shadow: 0 2px 8px var(--apple-blue-glow);
+        box-shadow: 0 2px 8px var(--accent-blue-glow);
     }
 
     .doc-scroll-viewport {
@@ -900,7 +922,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         padding: 32px 40px;
     }
 
-    /* iOS Reader Typography */
+    /* Reader Typography */
     .rich-document {
         max-width: 860px;
         margin: 0 auto;
@@ -931,7 +953,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        color: var(--apple-blue);
+        color: var(--accent-blue);
         margin: 22px 0 8px 0;
     }
     .rich-document p {
@@ -950,7 +972,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     }
     .rich-document blockquote {
         background: var(--doc-quote-bg);
-        border-left: 3px solid var(--apple-blue);
+        border-left: 3px solid var(--accent-blue);
         padding: 14px 20px;
         border-radius: 0 12px 12px 0;
         margin: 18px 0;
@@ -969,12 +991,11 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         line-height: 1.6;
     }
 
-    /* iOS Styled Script Pills */
     .script-cue-pill {
         display: inline-block;
         background: rgba(100, 210, 255, 0.12);
         border: 1px solid rgba(100, 210, 255, 0.28);
-        color: var(--apple-cyan);
+        color: var(--accent-cyan);
         padding: 2px 8px;
         border-radius: 6px;
         font-size: 12px;
@@ -986,7 +1007,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         display: inline-block;
         background: rgba(255, 159, 10, 0.12);
         border: 1px solid rgba(255, 159, 10, 0.28);
-        color: var(--apple-amber);
+        color: var(--accent-amber);
         padding: 2px 8px;
         border-radius: 6px;
         font-size: 11.5px;
@@ -1022,7 +1043,10 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        color: var(--apple-blue);
+        color: var(--accent-blue);
+        display: flex;
+        align-items: center;
+        gap: 6px;
     }
     .copy-card-body {
         font-size: 13px;
@@ -1049,7 +1073,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     /* ==========================================================================
        ANIMATED SKELETON SHIMMER LOADER
        ========================================================================== */
-    .ios-skeleton-loader {
+    .skeleton-loader {
         padding: 30px;
         display: flex;
         flex-direction: column;
@@ -1072,12 +1096,73 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     }
 
     /* ==========================================================================
-       VAULT HISTORY TABLE
+       VAULT EXPLORER TABLE & ENHANCED TOOLBAR
        ========================================================================== */
+    .vault-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+    .vault-search-box {
+        position: relative;
+        flex: 1;
+        min-width: 240px;
+    }
+    .vault-search-box .icon-svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+    }
+    .vault-search-input {
+        width: 100%;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        padding: 10px 14px 10px 38px;
+        border-radius: 12px;
+        font-size: 13px;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+    .vault-search-input:focus {
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 2px var(--accent-blue-glow);
+    }
+
+    .vault-filter-chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .vault-chip {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        padding: 6px 12px;
+        border-radius: 9999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+    .vault-chip:hover {
+        color: var(--text-primary);
+    }
+    .vault-chip.active {
+        background: var(--accent-blue);
+        color: white;
+        border-color: transparent;
+    }
+
     .vault-table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 10px;
     }
     .vault-table th {
         text-align: left;
@@ -1094,9 +1179,9 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         border-bottom: 1px solid var(--border-subtle);
         font-size: 13px;
         color: var(--text-primary);
+        vertical-align: middle;
     }
     .vault-row {
-        cursor: pointer;
         transition: background 0.18s ease;
     }
     .vault-row:hover {
@@ -1143,19 +1228,19 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         <div class="brand-cluster">
             <div class="brand-avatar">SN</div>
             <div class="brand-info">
-                <h1>Shehan Nadeesha | AI & Tech</h1>
-                <p>Autonomous Content Agent Studio</p>
+                <h1>Shehan Nadeesha | Studio Pro</h1>
+                <p>Autonomous Content & Strategy Engine</p>
             </div>
         </div>
 
         <div class="telemetry-cluster">
-            <div class="ios-segmented">
-                <button class="ios-seg-btn active" id="btnThemeDark" onclick="setTheme('dark')">
-                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <div class="segmented-control">
+                <button class="seg-btn active" id="btnThemeDark" onclick="setTheme('dark')">
+                    <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                     <span>Dark</span>
                 </button>
-                <button class="ios-seg-btn" id="btnThemeLight" onclick="setTheme('light')">
-                    <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <button class="seg-btn" id="btnThemeLight" onclick="setTheme('light')">
+                    <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                     <span>Light</span>
                 </button>
             </div>
@@ -1165,7 +1250,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                 <span id="telemetryModelText">Active: Gemini 2.5</span>
             </div>
             <div class="telemetry-chip">
-                <span>🇱🇰 Spoken Sinhala</span>
+                <span>Natural Spoken Sinhala</span>
             </div>
         </div>
     </header>
@@ -1179,7 +1264,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                 <div class="nav-group-label">Intelligence</div>
                 <ul class="nav-list">
                     <li class="nav-item active" onclick="switchTab('scout')">
-                        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
                         <span>Viral Trends Scout</span>
                     </li>
                 </ul>
@@ -1191,8 +1276,8 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                         <span>60s Short Form</span>
                     </li>
                     <li class="nav-item" onclick="switchTab('youtube')">
-                        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
-                        <span>YouTube Long-Form</span>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                        <span>YouTube Masterclass</span>
                     </li>
                     <li class="nav-item" onclick="switchTab('series')">
                         <svg class="icon-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -1203,7 +1288,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                 <div class="nav-group-label" style="margin-top: 18px;">Storage</div>
                 <ul class="nav-list">
                     <li class="nav-item" onclick="switchTab('vault')">
-                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                         <span>Outputs Vault</span>
                     </li>
                 </ul>
@@ -1211,8 +1296,11 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
             <div class="sidebar-footer">
                 <button class="vault-btn" onclick="openVault()">
-                    <span>Explorer Folder</span>
-                    <span id="vaultBadge" style="color: var(--apple-blue); font-size: 11.5px; font-weight: 700;">0 files</span>
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Outputs Folder</span>
+                    </span>
+                    <span id="vaultBadge" style="color: var(--accent-blue); font-size: 11.5px; font-weight: 700;">0 files</span>
                 </button>
             </div>
         </aside>
@@ -1254,14 +1342,14 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                             </p>
                         </div>
                         <button class="primary-btn" id="scoutBtn" onclick="runScout()">
-                            <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
                             <span>Scout 5 Opportunities</span>
                         </button>
                     </div>
                 </div>
 
                 <div id="scoutResultsContainer" class="topics-grid">
-                    <div style="text-align: center; padding: 48px 20px; color: var(--text-muted); border: 1.5px dashed var(--border-subtle); border-radius: 18px; font-size: 13.5px;">
+                    <div style="text-align: center; padding: 48px 20px; color: var(--text-muted); border: 1.5px dashed var(--border-subtle); border-radius: 16px; font-size: 13.5px;">
                         Click "Scout 5 Opportunities" to analyze active angles and generate concepts.
                     </div>
                 </div>
@@ -1289,6 +1377,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                             </select>
                         </div>
                         <button class="primary-btn" id="shortBtn" onclick="runShortScript()">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                             <span>Generate Script</span>
                         </button>
                     </div>
@@ -1302,11 +1391,26 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                             <span id="shortStatsPill" style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">60s Short Form</span>
                         </div>
                         <div class="doc-actions-cluster">
-                            <button class="action-pill" onclick="copySegment('short', 'hook')">⚡ Copy Hook</button>
-                            <button class="action-pill" onclick="copySegment('short', 'caption')">📱 Copy Caption</button>
-                            <button class="action-pill" onclick="copySegment('short', 'hashtags')">🏷️ Copy Tags</button>
-                            <button class="action-pill primary" onclick="copySegment('short', 'full')">📋 Copy All</button>
-                            <button class="action-pill" onclick="exportMarkdown('short')">📥 Export</button>
+                            <button class="action-pill" onclick="copySegment('short', 'hook')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>Copy Hook</span>
+                            </button>
+                            <button class="action-pill" onclick="copySegment('short', 'caption')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                <span>Copy Caption</span>
+                            </button>
+                            <button class="action-pill" onclick="copySegment('short', 'hashtags')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                                <span>Copy Tags</span>
+                            </button>
+                            <button class="action-pill primary" onclick="copySegment('short', 'full')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy All</span>
+                            </button>
+                            <button class="action-pill" onclick="exportMarkdown('short')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Export</span>
+                            </button>
                             <div class="doc-view-toggle">
                                 <button class="doc-toggle-btn active" id="btnShortRich" onclick="toggleDocView('short', 'rich')">Reader</button>
                                 <button class="doc-toggle-btn" id="btnShortHub" onclick="toggleDocView('short', 'hub')">Copy Hub</button>
@@ -1336,6 +1440,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                     </div>
                     <div class="input-row">
                         <button class="primary-btn" id="youtubeBtn" onclick="runYouTubePlanner()" style="width: 100%;">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><polygon points="10 8 16 12 10 16 10 8"/></svg>
                             <span>Architect YouTube Masterclass</span>
                         </button>
                     </div>
@@ -1349,11 +1454,26 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                             <span id="youtubeStatsPill" style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Production Plan</span>
                         </div>
                         <div class="doc-actions-cluster">
-                            <button class="action-pill" onclick="copySegment('youtube', 'midjourney')">🎨 Copy AI Prompt</button>
-                            <button class="action-pill" onclick="copySegment('youtube', 'caption')">📝 Copy Description</button>
-                            <button class="action-pill" onclick="copySegment('youtube', 'hashtags')">🏷️ Copy Tags</button>
-                            <button class="action-pill primary" onclick="copySegment('youtube', 'full')">📋 Copy All</button>
-                            <button class="action-pill" onclick="exportMarkdown('youtube')">📥 Export</button>
+                            <button class="action-pill" onclick="copySegment('youtube', 'midjourney')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m14.31 8 5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16 3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg>
+                                <span>Copy AI Prompt</span>
+                            </button>
+                            <button class="action-pill" onclick="copySegment('youtube', 'caption')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                <span>Copy Description</span>
+                            </button>
+                            <button class="action-pill" onclick="copySegment('youtube', 'hashtags')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                                <span>Copy Tags</span>
+                            </button>
+                            <button class="action-pill primary" onclick="copySegment('youtube', 'full')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy All</span>
+                            </button>
+                            <button class="action-pill" onclick="exportMarkdown('youtube')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Export</span>
+                            </button>
                             <div class="doc-view-toggle">
                                 <button class="doc-toggle-btn active" id="btnYoutubeRich" onclick="toggleDocView('youtube', 'rich')">Reader</button>
                                 <button class="doc-toggle-btn" id="btnYoutubeHub" onclick="toggleDocView('youtube', 'hub')">Copy Hub</button>
@@ -1391,6 +1511,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                             </select>
                         </div>
                         <button class="primary-btn" id="seriesBtn" onclick="runSeriesPlanner()">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
                             <span>Architect Series</span>
                         </button>
                     </div>
@@ -1404,10 +1525,22 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                             <span id="seriesStatsPill" style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Content Roadmap</span>
                         </div>
                         <div class="doc-actions-cluster">
-                            <button class="action-pill" onclick="copySegment('series', 'caption')">📱 Copy Caption</button>
-                            <button class="action-pill" onclick="copySegment('series', 'hashtags')">🏷️ Copy Tags</button>
-                            <button class="action-pill primary" onclick="copySegment('series', 'full')">📋 Copy All</button>
-                            <button class="action-pill" onclick="exportMarkdown('series')">📥 Export</button>
+                            <button class="action-pill" onclick="copySegment('series', 'caption')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                <span>Copy Caption</span>
+                            </button>
+                            <button class="action-pill" onclick="copySegment('series', 'hashtags')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg>
+                                <span>Copy Tags</span>
+                            </button>
+                            <button class="action-pill primary" onclick="copySegment('series', 'full')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy All</span>
+                            </button>
+                            <button class="action-pill" onclick="exportMarkdown('series')">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Export</span>
+                            </button>
                             <div class="doc-view-toggle">
                                 <button class="doc-toggle-btn active" id="btnSeriesRich" onclick="toggleDocView('series', 'rich')">Reader</button>
                                 <button class="doc-toggle-btn" id="btnSeriesRaw" onclick="toggleDocView('series', 'raw')">Raw</button>
@@ -1421,38 +1554,92 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                 </div>
             </section>
 
-            <!-- VIEW 5: VAULT HISTORY EXPLORER -->
+            <!-- VIEW 5: OUTPUTS VAULT EXPLORER -->
             <section id="panel-vault" class="view-panel">
                 <div class="panel-header">
                     <h2>Outputs Vault Explorer</h2>
-                    <p>Browse, review, and load previously generated blueprints saved on your local system.</p>
+                    <p>Review, search, read, export, and manage all saved content blueprints stored locally.</p>
                 </div>
 
                 <div class="action-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 13.5px; font-weight: 700;">Saved Blueprints</span>
+                    <div class="vault-toolbar">
+                        <div class="vault-search-box">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="vaultSearchInput" class="vault-search-input" placeholder="Search blueprints by title, category, or keyword..." oninput="filterVault()">
+                        </div>
+
+                        <div class="vault-filter-chips">
+                            <button class="vault-chip active" onclick="setVaultFilter('all')">All</button>
+                            <button class="vault-chip" onclick="setVaultFilter('Short Form')">Shorts</button>
+                            <button class="vault-chip" onclick="setVaultFilter('YouTube Masterclass')">YouTube</button>
+                            <button class="vault-chip" onclick="setVaultFilter('Series Roadmap')">Series</button>
+                            <button class="vault-chip" onclick="setVaultFilter('Viral Scout')">Scout</button>
+                        </div>
+
                         <div style="display: flex; gap: 8px;">
-                            <button class="action-pill" onclick="loadVaultHistory()">🔄 Refresh</button>
-                            <button class="action-pill primary" onclick="openVault()">📂 Open in Explorer</button>
+                            <button class="action-pill" onclick="loadVaultHistory()">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                                <span>Refresh</span>
+                            </button>
+                            <button class="action-pill primary" onclick="openVault()">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                <span>Open Folder</span>
+                            </button>
                         </div>
                     </div>
-                    <div style="overflow-x: auto; margin-top: 14px;">
+
+                    <div style="overflow-x: auto;">
                         <table class="vault-table">
                             <thead>
                                 <tr>
-                                    <th>Type</th>
-                                    <th>Title / Header</th>
-                                    <th>Modified</th>
+                                    <th>Category</th>
+                                    <th>Blueprint Title</th>
+                                    <th>Date Modified</th>
                                     <th>Size</th>
-                                    <th>Action</th>
+                                    <th style="text-align: right;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="vaultTableBody">
                                 <tr>
-                                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">Loading history...</td>
+                                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">Loading vault files...</td>
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- Dedicated Vault Reader Deck -->
+                <div id="vaultDocDeck" class="doc-deck" style="display: none;">
+                    <div class="doc-topbar">
+                        <div class="doc-meta">
+                            <span id="vaultDocCategoryBadge" class="doc-status-badge">Blueprint</span>
+                            <span id="vaultDocFilename" style="font-size: 12.5px; font-weight: 700; color: var(--text-primary);">Document</span>
+                        </div>
+                        <div class="doc-actions-cluster">
+                            <button class="action-pill primary" onclick="copyVaultCurrentText()">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy Text</span>
+                            </button>
+                            <button class="action-pill" onclick="exportVaultCurrentFile()">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Export</span>
+                            </button>
+                            <button class="action-pill danger" onclick="deleteVaultCurrentFile()">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                <span>Delete</span>
+                            </button>
+                            <div class="doc-view-toggle">
+                                <button class="doc-toggle-btn active" id="btnVaultRich" onclick="toggleDocView('vault', 'rich')">Reader</button>
+                                <button class="doc-toggle-btn" id="btnVaultRaw" onclick="toggleDocView('vault', 'raw')">Raw</button>
+                            </div>
+                            <button class="action-pill" style="padding: 5px 10px;" onclick="closeVaultReader()" title="Close Reader">
+                                <svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="doc-scroll-viewport">
+                        <div id="vaultRichView" class="rich-document"></div>
+                        <div id="vaultRawView" class="raw-document"></div>
                     </div>
                 </div>
             </section>
@@ -1462,7 +1649,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
     <!-- DYNAMIC ISLAND TOAST NOTIFICATION -->
     <div id="dynamicIsland" class="dynamic-island">
-        <svg class="icon-svg" style="color: var(--apple-green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        <svg class="icon-svg" style="color: var(--accent-green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         <span id="islandMsg">Action Completed</span>
     </div>
 
@@ -1470,8 +1657,13 @@ HTML_CONTENT = r"""<!DOCTYPE html>
     const docStore = {
         short: '',
         youtube: '',
-        series: ''
+        series: '',
+        vault: ''
     };
+
+    let vaultFilesCache = [];
+    let currentVaultFilter = 'all';
+    let currentLoadedVaultFilename = '';
 
     function setTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
@@ -1493,7 +1685,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
             island.classList.remove('show');
-        }, 2400);
+        }, 2200);
     }
 
     function switchTab(tabName) {
@@ -1562,7 +1754,8 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
     function renderDocument(section, rawMarkdown) {
         docStore[section] = rawMarkdown;
-        document.getElementById(`${section}RawView`).innerText = rawMarkdown;
+        const rawEl = document.getElementById(`${section}RawView`);
+        if (rawEl) rawEl.innerText = rawMarkdown;
 
         let parsedHtml = '';
         if (typeof marked !== 'undefined' && marked.parse) {
@@ -1571,23 +1764,22 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             parsedHtml = simpleMarkdownParse(rawMarkdown);
         }
 
-        // Highlight iOS Cues and Timestamps
         parsedHtml = parsedHtml.replace(/\[(\d+:\d+\s*-\s*\d+:\d+)\]/g, '<span class="script-timestamp-pill">[$1]</span>');
         parsedHtml = parsedHtml.replace(/\[(Visual|B-Roll|Screen Action|Graphic|Cue|Visual Cue|On-Screen Text):?\s*([^\]]+)\]/gi, '<span class="script-cue-pill">[$1: $2]</span>');
 
-        document.getElementById(`${section}RichView`).innerHTML = parsedHtml;
+        const richEl = document.getElementById(`${section}RichView`);
+        if (richEl) richEl.innerHTML = parsedHtml;
 
-        // Populate Quick Copy Hub if applicable
         populateQuickCopyHub(section, rawMarkdown);
 
-        // Update stats
         const wordCount = rawMarkdown.trim().split(/\s+/).length;
         const statsEl = document.getElementById(`${section}StatsPill`);
         if (statsEl) {
-            statsEl.innerText = `~${wordCount} Words • Estimated ${section === 'shorts' ? '50-60s' : section === 'youtube' ? '10-12m' : 'Series'}`;
+            statsEl.innerText = `${wordCount} Words • Estimated ${section === 'shorts' ? '50-60s' : section === 'youtube' ? '10-12m' : 'Series'}`;
         }
 
-        document.getElementById(`${section}DocDeck`).style.display = 'block';
+        const deckEl = document.getElementById(`${section}DocDeck`);
+        if (deckEl) deckEl.style.display = 'block';
         toggleDocView(section, 'rich');
     }
 
@@ -1597,28 +1789,24 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
         hub.innerHTML = '';
 
-        // Extract Hook
         const hookMatch = fullText.match(/(?:Pattern Interrupt Hook|First 15 Seconds|Cold Open Hook|Hook)[^\n]*\n([\s\S]*?)(?=(?:Scene 2|The Value Promise|####|###|$))/i);
         if (hookMatch) {
-            hub.appendChild(createCopyCard('⚡ Hook / Cold Open', hookMatch[1].trim()));
+            hub.appendChild(createCopyCard('Hook / Cold Open', hookMatch[1].trim()));
         }
 
-        // Extract Caption / Description
         const captionMatch = fullText.match(/(?:Social Caption|Video Description|Instagram & TikTok Caption|Caption)[:\s]*([\s\S]*?)(?=(?:15 Targeted|12 Targeted|Hashtags|Tags|###|$))/i);
         if (captionMatch) {
-            hub.appendChild(createCopyCard('📱 Ready-to-Post Caption', captionMatch[1].trim()));
+            hub.appendChild(createCopyCard('Ready-to-Post Caption', captionMatch[1].trim()));
         }
 
-        // Extract Hashtags / Tags
         const tagsMatch = fullText.match(/(?:15 Targeted|12 Targeted|Hashtags|Tags)[:\s]*([\s\S]*?)(?=(?:###|$))/i);
         if (tagsMatch) {
-            hub.appendChild(createCopyCard('🏷️ Viral Hashtags / SEO Tags', tagsMatch[1].trim()));
+            hub.appendChild(createCopyCard('Viral Hashtags / Tags', tagsMatch[1].trim()));
         }
 
-        // Extract Midjourney / Flux Prompt (For YouTube)
         const mjMatch = fullText.match(/(?:Midjourney \/ Flux AI Prompt|Midjourney \/ Flux|Midjourney Prompt)[:\s]*([\s\S]*?)(?=(?:###|⏱️|$))/i);
         if (mjMatch) {
-            hub.appendChild(createCopyCard('🎨 Thumbnail AI Prompt (Flux / Midjourney)', mjMatch[1].trim()));
+            hub.appendChild(createCopyCard('Thumbnail Prompt (Flux / Midjourney)', mjMatch[1].trim()));
         }
     }
 
@@ -1628,11 +1816,17 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         card.innerHTML = `
             <div>
                 <div class="copy-card-header">
-                    <span class="copy-card-title">${title}</span>
+                    <span class="copy-card-title">
+                        <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span>${title}</span>
+                    </span>
                 </div>
                 <div class="copy-card-body">${escapeHtml(content)}</div>
             </div>
-            <button class="action-pill primary" style="width: 100%; justify-content: center;" onclick="copyDirectText('${escapeForJs(content)}')">Copy Snippet</button>
+            <button class="action-pill primary" style="width: 100%; justify-content: center;" onclick="copyDirectText('${escapeForJs(content)}')">
+                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy Snippet</span>
+            </button>
         `;
         return card;
     }
@@ -1665,7 +1859,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             const match = fullText.match(/(?:Social Caption|Video Description|Instagram & TikTok Caption|Caption)[:\s]*([\s\S]*?)(?=(?:15 Targeted|12 Targeted|Hashtags|Tags|###|$))/i);
             if (match && match[1].trim()) {
                 navigator.clipboard.writeText(match[1].trim());
-                showToast('Caption copied with emojis');
+                showToast('Caption copied');
                 return;
             }
         }
@@ -1706,7 +1900,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         a.href = URL.createObjectURL(blob);
         a.download = `${section}_blueprint_${Date.now()}.md`;
         a.click();
-        showToast('Markdown blueprint exported');
+        showToast('Markdown file exported');
     }
 
     function capitalize(str) {
@@ -1741,7 +1935,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
 
     function renderSkeleton() {
         return `
-            <div class="ios-skeleton-loader">
+            <div class="skeleton-loader">
                 <div class="shimmer-line shimmer-header"></div>
                 <div class="shimmer-line shimmer-long"></div>
                 <div class="shimmer-line shimmer-med"></div>
@@ -1756,7 +1950,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         const btn = document.getElementById('scoutBtn');
         const container = document.getElementById('scoutResultsContainer');
         btn.disabled = true;
-        btn.innerHTML = '<span>Scouting Trends...</span>';
+        btn.innerHTML = '<span style="display:flex; align-items:center; gap:8px;"><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>Scouting Trends...</span></span>';
 
         container.innerHTML = renderSkeleton();
 
@@ -1773,16 +1967,25 @@ HTML_CONTENT = r"""<!DOCTYPE html>
                         </div>
                         <div class="topic-title">${escapeHtml(t.title)}</div>
                         <div class="topic-why">${escapeHtml(t.why)}</div>
-                        ${t.hook ? `<div class="topic-hook-box"><strong>⚡ 3s Hook:</strong> ${escapeHtml(t.hook)}</div>` : ''}
+                        ${t.hook ? `<div class="topic-hook-box"><strong>Hook Angle:</strong> ${escapeHtml(t.hook)}</div>` : ''}
                         <div class="topic-actions">
-                            <button class="action-pill primary" onclick="sendToShorts('${escapeForJs(t.title)}')">Create Short</button>
-                            <button class="action-pill" onclick="sendToYouTube('${escapeForJs(t.title)}')">YouTube Blueprint</button>
-                            <button class="action-pill" onclick="sendToSeries('${escapeForJs(t.title)}')">Plan Series</button>
+                            <button class="action-pill primary" onclick="sendToShorts('${escapeForJs(t.title)}')">
+                                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>Create Short</span>
+                            </button>
+                            <button class="action-pill" onclick="sendToYouTube('${escapeForJs(t.title)}')">
+                                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                                <span>YouTube Blueprint</span>
+                            </button>
+                            <button class="action-pill" onclick="sendToSeries('${escapeForJs(t.title)}')">
+                                <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg>
+                                <span>Plan Series</span>
+                            </button>
                         </div>
                     `;
                     container.appendChild(card);
                 });
-                showToast('Scouted 5 Viral Concepts');
+                showToast('Scouted 5 Viral Opportunities');
             } else {
                 container.innerHTML = `<div class="rich-document" style="padding: 20px;">${res.raw || res.error}</div>`;
             }
@@ -1790,7 +1993,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             container.innerHTML = `<div style="color: #FF453A; padding: 24px;">Generation Error: ${e}</div>`;
         } finally {
             btn.disabled = false;
-            btn.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Scout 5 Opportunities</span>`;
+            btn.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg><span>Scout 5 Opportunities</span>`;
             refreshVaultBadge();
         }
     }
@@ -1805,7 +2008,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         const richView = document.getElementById('shortRichView');
 
         btn.disabled = true;
-        btn.innerHTML = '<span>Generating...</span>';
+        btn.innerHTML = '<span style="display:flex; align-items:center; gap:8px;"><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>Generating...</span></span>';
         deck.style.display = 'block';
         toggleDocView('short', 'rich');
         richView.innerHTML = renderSkeleton();
@@ -1822,7 +2025,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             richView.innerHTML = `<p style="color: #FF453A; padding: 20px;">Error: ${e}</p>`;
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<span>Generate Script</span>';
+            btn.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Generate Script</span>`;
             refreshVaultBadge();
         }
     }
@@ -1836,7 +2039,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         const richView = document.getElementById('youtubeRichView');
 
         btn.disabled = true;
-        btn.innerHTML = '<span>Architecting Masterclass...</span>';
+        btn.innerHTML = '<span style="display:flex; align-items:center; gap:8px;"><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>Architecting Masterclass...</span></span>';
         deck.style.display = 'block';
         toggleDocView('youtube', 'rich');
         richView.innerHTML = renderSkeleton();
@@ -1853,7 +2056,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             richView.innerHTML = `<p style="color: #FF453A; padding: 20px;">Error: ${e}</p>`;
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<span>Architect YouTube Masterclass</span>';
+            btn.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Architect YouTube Masterclass</span>`;
             refreshVaultBadge();
         }
     }
@@ -1868,7 +2071,7 @@ HTML_CONTENT = r"""<!DOCTYPE html>
         const richView = document.getElementById('seriesRichView');
 
         btn.disabled = true;
-        btn.innerHTML = '<span>Planning Series...</span>';
+        btn.innerHTML = '<span style="display:flex; align-items:center; gap:8px;"><svg class="icon-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>Planning Series...</span></span>';
         deck.style.display = 'block';
         toggleDocView('series', 'rich');
         richView.innerHTML = renderSkeleton();
@@ -1885,61 +2088,178 @@ HTML_CONTENT = r"""<!DOCTYPE html>
             richView.innerHTML = `<p style="color: #FF453A; padding: 20px;">Error: ${e}</p>`;
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<span>Architect Series</span>';
+            btn.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg><span>Architect Series</span>`;
             refreshVaultBadge();
         }
     }
 
+    /* ==========================================================================
+       VAULT MANAGEMENT & INTERACTIVE EXPLORER
+       ========================================================================== */
     async function loadVaultHistory() {
         const tbody = document.getElementById('vaultTableBody');
         tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 24px;">Refreshing history...</td></tr>';
 
         try {
             const res = await pywebview.api.get_vault_history();
-            if (res.success && res.files && res.files.length > 0) {
-                tbody.innerHTML = '';
-                res.files.forEach(f => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'vault-row';
-                    tr.innerHTML = `
-                        <td><span class="topic-category-badge" style="font-size: 9.5px;">${f.category}</span></td>
-                        <td style="font-weight: 600; max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(f.title)}</td>
-                        <td style="color: var(--text-secondary); font-size: 11.5px;">${f.modified}</td>
-                        <td style="color: var(--text-muted); font-size: 11px;">${f.size_kb} KB</td>
-                        <td>
-                            <button class="action-pill primary" style="padding: 4px 10px; font-size: 11px;" onclick="loadVaultItemIntoReader('${f.filename}', '${f.category}')">View</button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
+            if (res.success) {
+                vaultFilesCache = res.files || [];
+                renderVaultTable(vaultFilesCache);
+                refreshVaultBadge();
             } else {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">No saved blueprints found in outputs vault.</td></tr>';
+                tbody.innerHTML = `<tr><td colspan="5" style="color: #FF453A; padding: 20px;">Failed to load vault: ${res.error}</td></tr>`;
             }
         } catch(e) {
-            tbody.innerHTML = `<tr><td colspan="5" style="color: #FF453A; padding: 20px;">Failed to load vault: ${e}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="5" style="color: #FF453A; padding: 20px;">Error loading vault: ${e}</td></tr>`;
         }
     }
 
-    async function loadVaultItemIntoReader(filename, category) {
+    function setVaultFilter(category) {
+        currentVaultFilter = category;
+        document.querySelectorAll('.vault-chip').forEach(c => {
+            if (category === 'all' && c.innerText.toLowerCase() === 'all') c.classList.add('active');
+            else if (c.innerText.toLowerCase().includes(category.toLowerCase())) c.classList.add('active');
+            else c.classList.remove('active');
+        });
+        filterVault();
+    }
+
+    function filterVault() {
+        const query = document.getElementById('vaultSearchInput').value.toLowerCase().trim();
+        let filtered = vaultFilesCache;
+
+        if (currentVaultFilter !== 'all') {
+            filtered = filtered.filter(f => f.category.toLowerCase().includes(currentVaultFilter.toLowerCase()));
+        }
+
+        if (query) {
+            filtered = filtered.filter(f => 
+                f.title.toLowerCase().includes(query) || 
+                f.category.toLowerCase().includes(query) ||
+                (f.excerpt && f.excerpt.toLowerCase().includes(query)) ||
+                f.filename.toLowerCase().includes(query)
+            );
+        }
+
+        renderVaultTable(filtered);
+    }
+
+    function renderVaultTable(files) {
+        const tbody = document.getElementById('vaultTableBody');
+        if (!files || files.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 34px;">No matching blueprints found.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = '';
+        files.forEach(f => {
+            const tr = document.createElement('tr');
+            tr.className = 'vault-row';
+            tr.innerHTML = `
+                <td><span class="topic-category-badge" style="font-size: 10px;">${f.category}</span></td>
+                <td>
+                    <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 3px;">${escapeHtml(f.title)}</div>
+                    ${f.excerpt ? `<div style="font-size: 11.5px; color: var(--text-muted); line-height: 1.4;">${escapeHtml(f.excerpt)}</div>` : ''}
+                </td>
+                <td style="color: var(--text-secondary); font-size: 12px; white-space: nowrap;">${f.modified}</td>
+                <td style="color: var(--text-muted); font-size: 11.5px; white-space: nowrap;">${f.size_kb} KB</td>
+                <td style="text-align: right; white-space: nowrap;">
+                    <button class="action-pill primary" style="padding: 5px 12px; font-size: 11px;" onclick="viewVaultItem('${escapeForJs(f.filename)}', '${escapeForJs(f.category)}')">
+                        <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>View</span>
+                    </button>
+                    <button class="action-pill danger" style="padding: 5px 10px; font-size: 11px;" onclick="deleteVaultFileDirect('${escapeForJs(f.filename)}')">
+                        <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    async function viewVaultItem(filename, category) {
         try {
             const res = await pywebview.api.load_vault_file(filename);
             if (res.success) {
-                let targetSection = 'shorts';
-                if (category.includes('YouTube')) targetSection = 'youtube';
-                else if (category.includes('Series')) targetSection = 'series';
-
-                switchTab(targetSection);
-                renderDocument(targetSection === 'shorts' ? 'short' : targetSection, res.content);
+                currentLoadedVaultFilename = filename;
+                document.getElementById('vaultDocFilename').innerText = filename;
+                document.getElementById('vaultDocCategoryBadge').innerText = category;
+                
+                docStore['vault'] = res.content;
+                renderDocument('vault', res.content);
+                
+                const deck = document.getElementById('vaultDocDeck');
+                deck.style.display = 'block';
+                deck.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 showToast(`Loaded ${filename}`);
+            } else {
+                showToast(`Failed: ${res.error}`);
             }
         } catch(e) {
             showToast('Failed to load file');
         }
     }
 
+    function closeVaultReader() {
+        document.getElementById('vaultDocDeck').style.display = 'none';
+        docStore['vault'] = '';
+        currentLoadedVaultFilename = '';
+    }
+
+    function copyVaultCurrentText() {
+        const text = docStore['vault'];
+        if (text) {
+            navigator.clipboard.writeText(text);
+            showToast('Document text copied');
+        }
+    }
+
+    function exportVaultCurrentFile() {
+        const text = docStore['vault'];
+        if (!text) return;
+        const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = currentLoadedVaultFilename || `blueprint_${Date.now()}.md`;
+        a.click();
+        showToast('Exported file');
+    }
+
+    async function deleteVaultCurrentFile() {
+        if (!currentLoadedVaultFilename) return;
+        if (!confirm(`Are you sure you want to delete ${currentLoadedVaultFilename}?`)) return;
+
+        const res = await pywebview.api.delete_vault_item(currentLoadedVaultFilename);
+        if (res.success) {
+            closeVaultReader();
+            vaultFilesCache = res.files || [];
+            filterVault();
+            refreshVaultBadge();
+            showToast('File deleted successfully');
+        } else {
+            showToast('Failed to delete file');
+        }
+    }
+
+    async function deleteVaultFileDirect(filename) {
+        if (!confirm(`Delete ${filename}?`)) return;
+        const res = await pywebview.api.delete_vault_item(filename);
+        if (res.success) {
+            if (currentLoadedVaultFilename === filename) {
+                closeVaultReader();
+            }
+            vaultFilesCache = res.files || [];
+            filterVault();
+            refreshVaultBadge();
+            showToast('File deleted');
+        } else {
+            showToast('Delete failed');
+        }
+    }
+
     async function openVault() {
         await pywebview.api.open_vault();
-        showToast('Vault folder opened in Explorer');
+        showToast('Outputs folder opened');
     }
 
     async function refreshVaultBadge() {
@@ -1965,13 +2285,13 @@ def launch_desktop():
     """Launches the executive desktop studio window."""
     api = StudioAPI()
     window = webview.create_window(
-        title="Shehan Nadeesha | Studio Pro (iOS Edition)",
+        title="Shehan Nadeesha | Studio Pro",
         html=HTML_CONTENT,
         js_api=api,
         width=1280,
         height=850,
         min_size=(1080, 720),
-        background_color='#000000',
+        background_color='#06080B',
     )
     webview.start(debug=False)
 

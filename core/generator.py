@@ -141,7 +141,7 @@ def generate_youtube_longform(topic: str) -> str:
 
 
 def list_vault_files() -> List[Dict[str, Any]]:
-    """Lists all files stored in the outputs vault with metadata."""
+    """Lists all files stored in the outputs vault with refined metadata and clean titles."""
     if not os.path.exists(OUTPUTS_DIR):
         return []
     
@@ -162,23 +162,37 @@ def list_vault_files() -> List[Dict[str, Any]]:
             elif "series_plan" in fname:
                 category = "Series Roadmap"
                 
-            # Read first header or preview
-            preview = ""
+            title = ""
+            excerpt = ""
             try:
                 with open(fpath, "r", encoding="utf-8") as f:
-                    for line in f:
-                        line_s = line.strip()
-                        if line_s.startswith("#") or (line_s and not preview):
-                            preview = line_s.lstrip("#").strip()
-                            if preview:
+                    content = f.read()
+                    
+                    if category == "Viral Scout":
+                        title_match = re.search(r"(?:\*\*TITLE:\*\*|TITLE:)\s*(.*)", content, re.IGNORECASE)
+                        if title_match:
+                            clean_t = title_match.group(1).strip().strip("*").strip()
+                            title = f"Trends: {clean_t}"
+                        else:
+                            title = "5 Trending Tech Opportunities"
+                    else:
+                        for line in content.splitlines():
+                            line_s = line.strip()
+                            if line_s.startswith("#") and not title:
+                                title = line_s.lstrip("#").strip()
                                 break
+                    
+                    clean_excerpt = re.sub(r"[#*`>_-]", "", content).strip()
+                    clean_excerpt = re.sub(r"\s+", " ", clean_excerpt)
+                    excerpt = clean_excerpt[:130] + "..." if len(clean_excerpt) > 130 else clean_excerpt
             except Exception:
-                preview = fname
+                title = fname
                 
             files.append({
                 "filename": fname,
                 "category": category,
-                "title": preview or fname,
+                "title": title or fname,
+                "excerpt": excerpt,
                 "modified": datetime.fromtimestamp(stat.st_mtime).strftime("%b %d, %Y • %I:%M %p"),
                 "size_kb": round(stat.st_size / 1024, 1)
             })

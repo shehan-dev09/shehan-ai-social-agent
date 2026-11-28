@@ -5,7 +5,8 @@ __pycache__/
 
 # PyInstaller builds & distributions
 build/
-dist/
+dist/*
+!dist/ShehanStudioPro.exe
 
 # Environment Secrets (API Keys)
 .env

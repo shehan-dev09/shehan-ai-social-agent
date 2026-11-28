@@ -1,16 +1,16 @@
 # 🚀 Shehan Nadeesha | AI & Tech — Autonomous Content Studio Pro
-### *Next-Generation AI Content Strategist & Omnichannel Production Agent (iOS Edition)*
+### *Executive AI Content Strategist & Omnichannel Production Suite*
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Gemini Engine](https://img.shields.io/badge/Google%20Gemini-Flash%20%7C%20Pro-8E75C2.svg?style=for-the-badge&logo=googlegemini&logoColor=white)](https://aistudio.google.com/)
-[![Desktop UI](https://img.shields.io/badge/Desktop%20UI-pywebview%20%7C%20iOS%20Glass-007AFF.svg?style=for-the-badge&logo=apple&logoColor=white)](https://pywebview.flowrl.com/)
+[![Desktop UI](https://img.shields.io/badge/Desktop%20UI-pywebview%20%7C%20Executive%20Glass-007AFF.svg?style=for-the-badge&logo=electron&logoColor=white)](https://pywebview.flowrl.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 ---
 
 ## 🌟 Executive Overview & The Core Idea
 
-**Shehan Nadeesha | AI & Tech Content Studio Pro** is an autonomous, production-grade AI strategist and content generation suite engineered specifically for tech personal branding, developer education, and high-conversion social media growth.
+**Shehan Nadeesha | AI & Tech Content Studio Pro** is an autonomous, production-grade AI strategist and content generation suite engineered specifically for tech personal branding, developer education, and high-conversion social media reach.
 
 ### 🎯 The Problem It Solves
 1. **The Language Barrier in Tech Content**: Most AI models generate either dry English or unnatural, formal literary Sinhala (*පොත් බස / ලිඛිත බස* - e.g., "නොවේ", "කරනු ලැබේ") which alienates modern viewers on TikTok, Instagram Reels, and YouTube Shorts.
@@ -23,7 +23,7 @@ This agent acts as an **Executive Chief Content Officer**:
 - 🇱🇰 **Natural Spoken Sinhala Engine**: Crafts high-retention scripts in natural conversational Sinhala (*ස්වාභාවික කතා කරන සිංහල*) infused seamlessly with English industry terms (*Python, GPUs, Kaggle, Fine-tuning, Roadmaps, Docker*).
 - 🧠 **Audience Psychological Vector Targeting**: Automatically anchors every concept to high-CTR triggers (Dollar Income, AI Careers, Job Security, Free Roadmaps).
 - 🎬 **Complete Omnichannel Production Suite**: Generates 60s viral shorts with visual cues, 10-12m YouTube masterclasses with chapter breakdowns, episodic multi-part series with cliffhangers, and Midjourney/Flux thumbnail prompts.
-- 🍏 **iOS-Inspired Executive Studio UI**: A desktop interface featuring frosted glassmorphism, spring physics animations, segmented copy hubs, and an integrated outputs vault.
+- 💎 **Executive Desktop Studio UI**: A distraction-free desktop interface featuring frosted glassmorphism, fluid spring physics, clean vector SVG iconography, segmented copy hubs, and an integrated outputs vault.
 - 🛡️ **Self-Healing Fallback Pool**: Cycles dynamically across Gemini models (`gemini-flash-lite-latest`, `gemini-3.8-flash`, `gemini-flash-latest`, `gemini-pro-latest`, `gemma`) using high-speed REST transport.
 
 ---
@@ -33,7 +33,7 @@ This agent acts as an **Executive Chief Content Officer**:
 ```mermaid
 flowchart TD
     subgraph UI ["Desktop & CLI Interfaces"]
-        A1["🍏 iOS Executive Studio<br/>(pywebview + Glassmorphism)"]
+        A1["💎 Executive Studio Pro<br/>(pywebview + Glassmorphism + SVG Icons)"]
         A2["⚡ High-Speed Terminal CLI<br/>(Colorama Interactive Menu)"]
     end
 
@@ -50,10 +50,11 @@ flowchart TD
         C3["🔤 Unicode & ZWJ Ligature Sanitizer<br/>(Preserves Sinhala Conjuncts & Emojis)"]
     end
 
-    subgraph Vault ["Storage & Export Hub"]
+    subgraph Vault ["Storage & Interactive Vault"]
         D1["📁 Outputs Vault (.md)"]
-        D2["📋 Quick Copy Hub<br/>(Hooks, Captions, Tags, AI Prompts)"]
-        D3["📥 One-Click Markdown Export"]
+        D2["🔍 Real-Time Filter & Search"]
+        D3["📖 Built-In Document Reader"]
+        D4["📋 Quick Copy Hub & Export"]
     end
 
     UI --> Core
@@ -65,12 +66,13 @@ flowchart TD
 
 ## ✨ Key Features & Highlights
 
-### 1. 🍏 iOS-Inspired Executive Desktop Studio
-- **Ultra-Smooth Frosted Glassmorphism**: Built with `backdrop-filter: blur(28px) saturate(190%)` and soft ambient glowing backdrops for an authentic Apple macOS/iOS experience.
-- **Fluid Spring Animations**: Micro-interactions with tactile bounce physics (`cubic-bezier(0.16, 1, 0.3, 1)`), smooth tab cross-fades, and interactive segmented controls.
-- **Dynamic Island Capsule Notifications**: Floating pill toasts with spring-physics dismissals.
-- **Animated Skeleton Shimmer**: Sleek shimmering placeholders during AI inference so you never stare at frozen screens.
-- **Dual Theme System**: Seamless toggle between Apple Dark (OLED graphite) and Apple Light modes.
+### 1. 💎 Executive Modern Glassmorphism Desktop Studio
+- **Distraction-Free Aesthetics**: Built with `backdrop-filter: blur(28px) saturate(190%)` and subtle ambient depth glow for a high-end, executive desktop experience.
+- **Pure Vector SVG Iconography**: Clean, sharp SVG line icons throughout all navigation, action buttons, toolbars, and badges (no emojis cluttering the UI controls).
+- **Tactile Spring Animations**: Micro-interactions with tactile bounce physics (`cubic-bezier(0.16, 1, 0.3, 1)`), smooth tab cross-fades, and interactive segmented controls.
+- **Dynamic Capsule Notifications**: Floating pill toasts with spring-physics dismissals.
+- **Animated Skeleton Shimmer**: Shimmering placeholders during AI inference so you never stare at frozen screens.
+- **Dual Theme System**: Seamless toggle between Deep Slate/Dark mode and Pure Clean Light mode.
 
 ### 2. 🎬 Tri-Engine Content Production Suite
 - **⚡ 60s Viral Short Form (TikTok / Reels / Shorts)**:
@@ -86,18 +88,27 @@ flowchart TD
   - Overarching master strategy and binge hook.
   - Per-episode breakdown with psychological cliffhangers compelling viewers to follow for the next part.
 
-### 3. 📋 Quick Copy Hub & Document Reader
-- **Executive Reader**: Formatted markdown with custom badges for visual cues, B-Roll, and timestamps.
+### 3. 📂 Comprehensive & Interactive Outputs Vault
+- **Built-in Document Reader**: Read past blueprints right inside the Vault tab without leaving or switching your active working tab.
+- **Real-Time Search & Category Filters**: Instantly find blueprints by title, category, or keyword (`All`, `Shorts`, `YouTube`, `Series`, `Scout`).
+- **One-Click Operations**:
+  - View in Reader (Reader Mode or Raw Markdown Mode)
+  - One-click copy full markdown text
+  - Direct local file deletion with instant table and counter updates
+  - One-click export to local machine
+  - Direct shortcut to open the outputs folder in Windows File Explorer
+
+### 4. 📋 Quick Copy Hub & Production Utilities
 - **Quick Copy Hub**: Grid of snippet cards allowing 1-click copying of:
   - ⚡ Hook / Cold Open
   - 📱 Ready-to-Post Caption (with emojis)
   - 🏷️ Viral Hashtags Cloud
   - 🎨 Thumbnail AI Prompt (Flux / Midjourney)
   - 📋 Complete Blueprint
-- **Outputs Vault Explorer**: Browse, search, reload, and manage all previously generated blueprints directly inside the app.
+- **Word & Duration Counters**: Real-time reading speed estimation (`~50s short`, `~11m longform`) and word count metrics.
 
-### 4. 🛡️ Resilient Linguistic & Engineering Stack
-- **Sinhala ZWJ & Unicode Sanitizer**: Protects Zero-Width Joiners (`\u200D`) ensuring complex Sinhala ligatures (*ක්‍ර, ර්‍ය, ත්‍රි, බඳින අකුරු*) render flawlessly on Windows and Web without broken boxes (``) or stray `||` artifacts.
+### 5. 🛡️ Resilient Linguistic & Engineering Stack
+- **Sinhala ZWJ & Unicode Sanitizer**: Protects Zero-Width Joiners (`\u200D`) ensuring complex Sinhala ligatures (*ක්‍ර, ර්‍ය, ත්‍රි, බඳින අකුරු*) render flawlessly on Windows and Web without broken boxes or stray `||` artifacts.
 - **Multi-Model Fallback Pool**: Automatically detects API quota limits (429) or model unavailability (404) and switches between `gemini-flash-lite-latest`, `gemini-3.8-flash`, `gemini-flash-latest`, and `gemini-pro-latest`.
 - **High-Speed REST Transport**: Bypasses Windows gRPC connection delays to guarantee sub-second initializations.
 
@@ -112,10 +123,12 @@ shehan-ai-social-agent/
 ├── core/
 │   ├── generator.py         # AI generation engine, Unicode sanitizer, vault utilities
 │   └── prompts.py           # Persona architecture, Spoken Sinhala rules, prompt templates
+├── dist/
+│   └── ShehanStudioPro.exe  # Standalone Windows executable
 ├── outputs/                 # Persistent local vault storing generated markdown blueprints
 │   └── .gitkeep
 ├── app.py                   # High-speed interactive Terminal CLI interface
-├── desktop_app.py           # Executive Desktop Studio (pywebview + iOS Glassmorphism)
+├── desktop_app.py           # Executive Desktop Studio (pywebview + Glassmorphism)
 ├── ShehanStudioPro.spec     # PyInstaller standalone executable specification
 ├── requirements.txt         # Production dependencies
 ├── .env.example             # Example environment configuration template
@@ -165,13 +178,19 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 ## 🖥️ Running the Application
 
-### Option A: Launch the Executive Desktop Studio (GUI)
-Experience the full iOS-inspired Glassmorphism Desktop Studio:
+### Option A: Launch Standalone Windows App
+Run the pre-compiled executable directly without needing Python installed:
+```powershell
+.\dist\ShehanStudioPro.exe
+```
+
+### Option B: Launch Desktop Studio from Source
+Experience the full Glassmorphism Desktop Studio:
 ```bash
 python desktop_app.py
 ```
 
-### Option B: Launch the High-Speed CLI
+### Option C: Launch the High-Speed CLI
 Run in terminal for rapid generation:
 ```bash
 python app.py
@@ -195,11 +214,11 @@ Choose Engine Mode:
 
 ## 📦 Building Standalone Windows Executable (.exe)
 
-You can compile the complete desktop studio into a standalone Windows `.exe` using PyInstaller:
+You can recompile the complete desktop studio into a standalone Windows `.exe` using PyInstaller:
 ```bash
-pyinstaller ShehanStudioPro.spec
+pyinstaller ShehanStudioPro.spec --noconfirm
 ```
-The executable will be generated inside the `dist/` directory:
+The executable is generated inside the `dist/` directory:
 ```
 dist/ShehanStudioPro.exe
 ```
@@ -208,11 +227,12 @@ dist/ShehanStudioPro.exe
 
 ## 🇱🇰 සිංහල සාරාංශය (Sinhala Summary)
 
-**Shehan Nadeesha | AI & Tech Content Studio Pro** යනු ලංකාවේ තාක්ෂණික ක්ෂේත්‍රය (AI/ML, Software Engineering) ඉලක්ක කරගත්, පුද්ගලික සන්නාමය (Personal Brand) සීඝ්‍රයෙන් වර්ධනය කිරීම සඳහා නිර්මාණය කරන ලද ස්වයංක්‍රීය AI අන්තර්ගත සැලසුම්කරුවෙකි (Autonomous AI Content Agent).
+**Shehan Nadeesha | AI & Tech Content Studio Pro** යනු ශ්‍රී ලාංකික තාක්ෂණික ක්ෂේත්‍රය (AI/ML, Software Engineering) ඉලක්ක කරගත්, පුද්ගලික සන්නාමය (Personal Brand) සීඝ්‍රයෙන් වර්ධනය කිරීම සඳහා නිර්මාණය කරන ලද ස්වයංක්‍රීය AI අන්තර්ගත සැලසුම්කරුවෙකි (Autonomous AI Content Agent).
 
 - **ස්වාභාවික කතා කරන සිංහල (Natural Spoken Sinhala)**: සාම්ප්‍රදායික ලිඛිත භාෂාව වෙනුවට TikTok, Instagram Reels සහ YouTube හි ප්‍රේක්ෂකයින් ආකර්ෂණය කරගන්නා සැබෑ කතාබහ ස්වරූපය ඉංග්‍රීසි තාක්ෂණික වචන සමඟ මුසු කර ඇත.
 - **සම්පූර්ණ වීඩියෝ සැලසුම් (Full Production Blueprints)**: තත්පර 60 කෙටි වීඩියෝ (Shorts), විනාඩි 10-12 දීර්ඝ YouTube Masterclasses (Midjourney Thumbnail Prompt සමඟ) සහ කථාංග මාලා (Multi-Part Series).
-- **iOS Glassmorphism UI**: අතිශය සුමට Animations, Segmented Copy Hubs සහ සුරැකි ගොනු ගබඩාව (Outputs Vault).
+- **Executive Glassmorphism UI**: SVG Vector Icons, සුමට Animations, Quick Copy Hubs සහ Search & Filter පහසුකම් සහිත Outputs Vault.
+- **Standalone Windows Executable**: Python පරිසරයක් නොමැතිව වුවද ධාවනය කළ හැකි `dist/ShehanStudioPro.exe` ගොනුව.
 
 ---
 
